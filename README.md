@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vercel Swag Store
+
+A modern e-commerce storefront built with **Next.js 16**, **React 19**, and **Tailwind CSS 4** — demonstrating advanced App Router features including the `"use cache"` directive, Suspense streaming, Server Actions, and React Server Components.
+
+## Tech Stack
+
+- **Next.js 16.2** — App Router, `"use cache"`, React Compiler
+- **React 19** — Server Components, Server Actions, Suspense
+- **Tailwind CSS 4** — utility-first styling
+- **Lucide React** — icon library
+- **pnpm** — package manager
+
+## Features
+
+- **Home page** — hero section with animated canvas, dynamic promo banner, featured products grid
+- **Product detail** (`/products/[slug]`) — product image, info, real-time stock indicator, quantity selector, add to cart
+- **Search** (`/search`) — text search with category filter, URL persistence, loading & empty states
+- **Cart** (`/cart`) — session-based cart (cookie token), adjust quantity, remove items, subtotal calculation
+- **Caching** — `"use cache"` with `cacheLife` / `cacheTag` for static data; dynamic reads for stock & promotions
+- **Streaming** — Suspense boundaries with skeleton fallbacks for async server components
+- **Error handling** — `error.tsx`, `not-found.tsx`, and `loading.tsx` at the app level
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── page.tsx              # Home — hero, promo banner, featured products
+│   ├── layout.tsx            # Root layout with header & footer
+│   ├── loading.tsx           # Global loading skeleton
+│   ├── error.tsx             # Global error boundary
+│   ├── not-found.tsx         # 404 page
+│   ├── products/[slug]/      # Product detail page + stock controls
+│   ├── search/               # Search page with filters
+│   └── cart/                 # Cart page
+├── components/               # Shared UI components
+│   ├── header.tsx            # Navigation + cart badge
+│   ├── footer.tsx
+│   ├── hero-canvas.tsx       # Animated hero canvas
+│   ├── promo-banner.tsx      # Dynamic promotion banner
+│   ├── product-card.tsx      # Product grid card
+│   ├── search-form.tsx       # Search input + category filter
+│   ├── stock-indicator.tsx   # Real-time stock status
+│   ├── quantity-selector.tsx # +/- quantity control
+│   ├── add-to-cart-button.tsx
+│   └── cart-items.tsx        # Cart line items with mutations
+└── lib/
+    ├── api.ts                # API client (fetch + cache directives)
+    ├── cart-actions.ts       # Server Actions for cart mutations
+    ├── types.ts              # TypeScript type definitions
+    └── utils.ts              # Shared utilities
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Node.js** 20+
+- **pnpm** 9+
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository:
+   ```bash
+   git clone <repo-url>
+   cd vercel-swag-store
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-## Learn More
+3. Copy the environment file and fill in the values:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+   | Variable | Description |
+   | --- | --- |
+   | `STORE_API_URL` | Base URL of the swag store API |
+   | `STORE_API_BYPASS_TOKEN` | `x-vercel-protection-bypass` token for API auth |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Start the dev server:
+   ```bash
+   pnpm dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Start development server |
+| `pnpm build` | Create production build |
+| `pnpm start` | Run production server |
+| `pnpm lint` | Run ESLint |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy to [Vercel](https://vercel.com) with zero configuration:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+Set the required environment variables (`STORE_API_URL`, `STORE_API_BYPASS_TOKEN`) in your Vercel project settings.
