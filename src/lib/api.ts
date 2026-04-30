@@ -140,9 +140,12 @@ export async function createCart(): Promise<{ cart: Cart; token: string }> {
 }
 
 export async function getCart(cartToken: string): Promise<ApiResponse<Cart>> {
+  "use cache";
+  cacheLife("max");
+  cacheTag("cart");
+
   const res = await fetch(`${API_URL}/cart`, {
     headers: headers({ "x-cart-token": cartToken }),
-    cache: "no-store",
   });
   if (!res.ok) throw new Error(`Failed to fetch cart: ${res.status}`);
   return res.json();

@@ -1,5 +1,7 @@
 import { Triangle } from "lucide-react";
 
+const YEAR = new Date().getFullYear();
+
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-neutral-800 bg-black">
@@ -7,7 +9,7 @@ export function Footer() {
         <div className="flex items-center gap-2 text-sm text-neutral-400">
           <Triangle className="h-4 w-4 fill-neutral-400" />
         </div>
-        <span>&copy; 2026 Vercel Swag Store</span>
+        <span>&copy; {YEAR} Vercel Swag Store</span>
       </div>
     </footer>
   );

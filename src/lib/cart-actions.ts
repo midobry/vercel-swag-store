@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { updateTag } from "next/cache";
 import {
   createCart,
   addToCart as apiAddToCart,
@@ -50,7 +50,7 @@ export async function addToCartAction(
   try {
     const token = await getOrCreateCartToken();
     await apiAddToCart(token, productId, quantity);
-    revalidatePath("/", "layout");
+    updateTag("cart");
     return { success: true };
   } catch (err) {
     return {
@@ -67,7 +67,7 @@ export async function updateCartItemAction(
   try {
     const token = await getOrCreateCartToken();
     await apiUpdateCartItem(token, itemId, quantity);
-    revalidatePath("/", "layout");
+    updateTag("cart");
     return { success: true };
   } catch (err) {
     return {
@@ -83,7 +83,7 @@ export async function removeCartItemAction(
   try {
     const token = await getOrCreateCartToken();
     await apiRemoveCartItem(token, itemId);
-    revalidatePath("/", "layout");
+    updateTag("cart");
     return { success: true };
   } catch (err) {
     return {
